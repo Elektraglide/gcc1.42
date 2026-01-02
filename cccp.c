@@ -56,6 +56,13 @@ typedef unsigned char U_CHAR;
 #include <stdio.h>
 #include <signal.h>
 
+/* why is putchar unresolved at link time?   its a #define! */
+#undef putchar
+void putchar(char c)
+{
+	putc(c, stdout);
+}
+
 #ifndef VMS
 #include <sys/file.h>
 #ifndef USG
@@ -159,6 +166,7 @@ char *progname;
    extra default include directories for C++.  */
 
 int cplusplus;
+int cpluspluscomment;	/* we just want C++ // syntax, not C++ includes etc */
 
 /* Current maximum length of directory names in the search path
    for include files.  (Altered as we get more of them.)  */
@@ -613,6 +621,7 @@ main (argc, argv)
   dump_macros = 0;
   no_output = 0;
   cplusplus = 0;
+  cpluspluscomment = 1;
 #ifdef CPLUSPLUS
   cplusplus = 1;
 #endif
@@ -1405,7 +1414,7 @@ do { ip = &instack[indepth];		\
 	      bp++;
 	    bp += 1;
 	  }
-	  else if (cplusplus && *bp == '/' && (newline_fix (bp + 1), bp[1]) == '/') {
+	  else if (cpluspluscomment && *bp == '/' && (newline_fix (bp + 1), bp[1]) == '/') {
 	    bp += 2;
 	    while (*bp++ != TARGET_NEWLINE) ;
 	  }
@@ -1536,7 +1545,7 @@ do { ip = &instack[indepth];		\
 	 Process the identifier, if any.  */
       if (ident_length)
 	goto specialchar;
-      if (cplusplus && *ibp == '/') {
+      if (cpluspluscomment && *ibp == '/') {
 	/* C++ style comment... */
 	start_line = ip->lineno;
 
@@ -2215,7 +2224,7 @@ handle_directive (ip, op)
 	  if (*bp == '\\' && bp[1] == TARGET_NEWLINE)
 	    newline_fix (bp);
 	  if (*bp == '*'
-	      || (cplusplus && *bp == '/')) {
+	      || (cpluspluscomment && *bp == '/')) {
 	    U_CHAR *obp = bp - 1;
 	    ip->bufp = bp + 1;
 	    skip_to_end_of_comment (ip, &ip->lineno);
@@ -2307,7 +2316,7 @@ handle_directive (ip, op)
 
 	  case '/':
 	    if (*xp == '*'
-		|| (cplusplus && *xp == '/')) {
+		|| (cpluspluscomment && *xp == '/')) {
 	      ip->bufp = xp + 1;
 	      skip_to_end_of_comment (ip, 0);
 	      if (keep_comments)
@@ -3731,7 +3740,7 @@ skip_if_group (ip, any)
       if (*bp == '\\' && bp[1] == TARGET_NEWLINE)
 	newline_fix (bp);
       if (*bp == '*'
-	  || (cplusplus && *bp == '/')) {
+	  || (cpluspluscomment && *bp == '/')) {
 	ip->bufp = ++bp;
 	bp = skip_to_end_of_comment (ip, &ip->lineno);
       }
@@ -3776,7 +3785,7 @@ skip_if_group (ip, any)
 	  }
 	  bp += 2;
 	}
-	else if (cplusplus && *bp == '/' && bp[1] == '/') {
+	else if (cpluspluscomment && *bp == '/' && bp[1] == '/') {
 	  bp += 2;
 	  while (*bp++ != TARGET_NEWLINE) ;
         }
@@ -3801,7 +3810,7 @@ skip_if_group (ip, any)
 	    bp++;
 	  bp += 2;
 	}
-	else if (cplusplus && *bp == '/' && bp[1] == '/') {
+	else if (cpluspluscomment && *bp == '/' && bp[1] == '/') {
 	  bp += 2;
 	  while (*bp++ != TARGET_NEWLINE) ;
         }
@@ -3977,7 +3986,7 @@ validate_else (p)
 	  p++;
 	}
       }
-      else if (cplusplus && p[1] == '/') {
+      else if (cpluspluscomment && p[1] == '/') {
 	p += 2;
 	while (*p && *p++ != TARGET_NEWLINE) ;
       }
@@ -4011,7 +4020,7 @@ skip_to_end_of_comment (ip, line_counter)
     *op->bufp++ = '/';
     *op->bufp++ = '*';
   }
-  if (cplusplus && bp[-1] == '/') {
+  if (cpluspluscomment && bp[-1] == '/') {
     if (output) {
       while (bp < limit)
 	if ((*op->bufp++ = *bp++) == TARGET_NEWLINE) {
@@ -4684,7 +4693,7 @@ macarg1 (start, limit, depthptr, newlines, comments)
     case '/':
       if (bp[1] == '\\' && bp[2] == TARGET_NEWLINE)
 	newline_fix (bp + 1);
-      if (cplusplus && bp[1] == '/') {
+      if (cpluspluscomment && bp[1] == '/') {
 	*comments = 1;
 	bp += 2;
 	while (bp < limit && *bp++ != TARGET_NEWLINE) ;
@@ -4795,7 +4804,7 @@ discard_comments (start, length, newlines)
       if (*ibp == '\\' && ibp[1] == TARGET_NEWLINE)
 	newline_fix (ibp);
       /* Delete any comment.  */
-      if (cplusplus && ibp[0] == '/') {
+      if (cpluspluscomment && ibp[0] == '/') {
 	obp--;
 	ibp++;
 	while (ibp < limit && *ibp++ != TARGET_NEWLINE) ;
