@@ -1,47 +1,48 @@
-./xgcc gcc.c -I./config 
-./xgcc version.c -I./config 
-./xgcc obstack.c -I./config 
-./xgcc alloca.c -I./config 
-./xgcc toplev.c -I./config 
-./xgcc c-parse.tab.c -I./config -O0
-./xgcc tree.c -I./config 
-./xgcc print-tree.c -I./config 
-./xgcc c-decl.c -I./config 
-./xgcc c-typeck.c -I./config 
-./xgcc c-convert.c -I./config 
-./xgcc stor-layout.c -I./config 
-./xgcc fold-const.c -I./config 
-./xgcc rtl.c -I./config 
-./xgcc expr.c -I./config 
-./xgcc stmt.c -I./config 
-./xgcc expmed.c -I./config 
-./xgcc explow.c -I./config 
-./xgcc optabs.c -I./config 
-./xgcc varasm.c -I./config 
-./xgcc symout.c -I./config 
-./xgcc dbxout.c -I./config 
-./xgcc sdbout.c -I./config 
-./xgcc emit-rtl.c -I./config 
-./xgcc insn-emit.c -I./config 
-./xgcc integrate.c -I./config 
-./xgcc jump.c -I./config 
-./xgcc cse.c -I./config 
-./xgcc loop.c -I./config 
-./xgcc flow.c -I./config 
-./xgcc stupid.c -I./config 
-./xgcc combine.c -I./config 
-./xgcc regclass.c -I./config 
-./xgcc local-alloc.c -I./config 
-./xgcc global-alloc.c -I./config 
-./xgcc reload.c -I./config 
-./xgcc reload1.c -I./config 
-./xgcc caller-save.c -I./config 
-./xgcc insn-peep.c -I./config 
-./xgcc final.c -I./config 
-./xgcc recog.c -I./config 
-./xgcc insn-recog.c -I./config 
-./xgcc insn-extract.c -I./config 
-./xgcc insn-output.c -I./config 
+./xgcc gcc.c
+./xgcc version.c
+./xgcc obstack.c
+./xgcc alloca.c
+./xgcc toplev.c
+./xgcc c-parse.tab.c -O0
+./xgcc tree.c
+./xgcc print-tree.c
+./xgcc c-decl.c
+./xgcc c-typeck.c
+./xgcc c-convert.c
+./xgcc stor-layout.c
+./xgcc fold-const.c
+./xgcc rtl.c
+./xgcc rtlanal.c
+./xgcc expr.c
+./xgcc stmt.c
+./xgcc expmed.c
+./xgcc explow.c
+./xgcc optabs.c
+./xgcc varasm.c
+./xgcc symout.c
+./xgcc dbxout.c
+./xgcc sdbout.c
+./xgcc emit-rtl.c
+./xgcc insn-emit.c
+./xgcc integrate.c
+./xgcc jump.c
+./xgcc cse.c
+./xgcc loop.c
+./xgcc flow.c
+./xgcc stupid.c
+./xgcc combine.c
+./xgcc regclass.c
+./xgcc local-alloc.c
+./xgcc global-alloc.c
+./xgcc reload.c
+./xgcc reload1.c
+./xgcc caller-save.c
+./xgcc insn-peep.c
+./xgcc final.c
+./xgcc recog.c
+./xgcc insn-recog.c
+./xgcc insn-extract.c
+./xgcc insn-output.c
 
-./xgcc cccp.c -I./config -DGCC_INCLUDE_DIR=\"/usr/local/lib/gcc-include\"
-./xgcc cexp.c -I./config
+./xgcc cccp.c -O0 -DGCC_INCLUDE_DIR=\"/usr/local/lib/gcc-include\"
+./xgcc cexp.c
