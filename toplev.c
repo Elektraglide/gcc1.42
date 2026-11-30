@@ -2119,6 +2119,10 @@ print_target_switch_defaults ()
 {
   register int j;
   register int mask = TARGET_DEFAULT;
+  
+  if (mask == 0)
+    return;
+  
   fprintf (stderr, "default target switches:");
   for (j = 0; j < sizeof target_switches / sizeof target_switches[0]; j++)
     if (target_switches[j].name[0] != '\0'
