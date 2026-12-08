@@ -2727,7 +2727,11 @@ output_241 (operands, insn)
   return "subq.l %#1,%0\015\tcmp.l %0,%#-1\015\tbne %l1";
 #endif
 #else
+#ifdef NO_ADDSUB_Q
+  return "sub.l %#1,%0\015\tcmp.l %#-1,%0\015\tbne %l1";
+#else
   return "subq.l %#1,%0\015\tcmp.l %#-1,%0\015\tbne %l1";
+#endif
 #endif
 #else
   if (DATA_REG_P (operands[0]))
