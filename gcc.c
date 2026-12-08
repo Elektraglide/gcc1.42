@@ -266,10 +266,10 @@ struct compiler compilers[] =
     %{!M*:%{!E:cc1 %{!pipe:%g.cpp} %1 \
 		   %{!Q:-quiet} -dumpbase %i %{Y*} %{d*} %{m*} %{f*} %{a}\
 		   %{g} %{O*} %{W*} %{w} %{pedantic} %{ansi} %{traditional}\
-		   %{v:-version} %{gg:-symout %g.sym} %{pg:-p} %{p}\
+		   %{v:-version} %{gg:-symout %d%b.sym} %{pg:-p} %{p}\
 		   %{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
 		   %{S:%W{o*}%{!o*:-o %b.s}}%{!S:-o %{|!pipe:%g.s}} |\n\
-              %{!S:asm %{R} %{j} %{J} %{h} %{d2} %a %{gg:-G %g.sym}\
+              %{!S:asm %{R} %{j} %{J} %{h} %{d2} %a %{gg:-G %d%b.sym}\
 		      %{c:%W{o*}%{!o*:+o=%b.r}}%{!c:+o=%d%b.r} %O%b.r\
            %{!v:+e} %{!pipe:%g.s}\n }}}"},
   {".cc",

@@ -579,7 +579,7 @@ do { union { float f; long l;} tem;			\
 #define STRUCTURE_SIZE_BOUNDARY 16
 
 /* This is BSD, so it wants DBX format.  */
-
+/* Uniflex asm doesn't know about .stab so use a separate file */
 #define DBX_DEBUGGING_INFOxx
 
 
