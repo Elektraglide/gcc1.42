@@ -135,15 +135,15 @@ symout_init (filename, asm_file, sourcename)
 #endif
 
   asmfile = asm_file;
-  fprintf (asmfile, ".text 0\n.gdbbeg 0\n.gdbbeg 1\n");
+  fprintf (asmfile, ".text 0\015.gdbbeg 0\015.gdbbeg 1\015");
   fprintf (asmfile,
-	   "Ltext:\t.stabs \"%s\",%d,0,0,Ltext\n",
+	   "Ltext:\t.stabs \"%s\",%d,0,0,Ltext\015",
 	   sourcename, N_SO);
-  fprintf (asmfile, ".data 0\nLdata:\n");
+  fprintf (asmfile, ".data 0\015Ldata:\015");
   ASM_OUTPUT_LOCAL (asmfile, "Lbss", 0, 0);
-  fprintf (asmfile, ".gdbsym Ldata,%d\n",
+  fprintf (asmfile, ".gdbsym Ldata,%d\015",
 	   (char *) &buffer.databeg - (char *) &buffer);
-  fprintf (asmfile, ".gdbsym Lbss,%d\n",
+  fprintf (asmfile, ".gdbsym Lbss,%d\015",
 	   (char *) &buffer.bssbeg - (char *) &buffer);
 
   symfile = fopen (filename, "w");
@@ -756,7 +756,7 @@ symout_block_symbols (decls, addr_buffer, filter)
 		  char *str = XSTR (XEXP (DECL_RTL (decl), 0), 0);
 		  fprintf (asmfile, "\t.gdbsym ");
 		  ASM_OUTPUT_LABELREF (asmfile, str);
-		  fprintf (asmfile, ",%d\n",
+		  fprintf (asmfile, ",%d\015",
 			   next_address + (char *)&buffer.value - (char *)&buffer);
 		  buffer.class = LOC_STATIC;
 		}
@@ -956,7 +956,7 @@ symout_block (decls, tags, args, superblock_address)
   fwrite (addr_buffer, sizeof (int), total, symfile);
   next_address += total * sizeof (int);
 
-  fprintf (asmfile, "\t.gdbblock %d,%d\n", total_blocks + 2, block_address);
+  fprintf (asmfile, "\t.gdbblock %d,%d\015", total_blocks + 2, block_address);
   total_blocks++;
 
   return block_address;
@@ -1045,8 +1045,8 @@ symout_top_blocks (decls, tags)
 
   symout_block_symbols (decls, addr_buffer, 2);
 
-  fprintf (asmfile, ".text 0\n\t.gdbend 0\n");
-  fprintf (asmfile, "\t.gdbblock 0,%d\n", next_address);
+  fprintf (asmfile, ".text 0\015\t.gdbend 0\015");
+  fprintf (asmfile, "\t.gdbblock 0,%d\015", next_address);
 
   total_blocks++;
   velt = (struct blockvec_elt *) xmalloc (sizeof (struct blockvec_elt));
@@ -1083,8 +1083,8 @@ symout_top_blocks (decls, tags)
   symout_block_symbols (decls, addr_buffer, 1);
   symout_block_tags (tags, addr_buffer + n_decls);
 
-  fprintf (asmfile, "\t.gdbend 1\n");
-  fprintf (asmfile, "\t.gdbblock 1,%d\n", next_address);
+  fprintf (asmfile, "\t.gdbend 1\015");
+  fprintf (asmfile, "\t.gdbblock 1,%d\015", next_address);
 
   total_blocks++;
   velt = (struct blockvec_elt *) xmalloc (sizeof (struct blockvec_elt));
@@ -1135,7 +1135,7 @@ symout_source_file (f)
   next_address += size;
 
   /* Tell assembler where to write the real line-number data.  */
-  fprintf (asmfile, "\t.gdblinetab %d,%d\n",
+  fprintf (asmfile, "\t.gdblinetab %d,%d\015",
 	   f->filenum, addr + sizeof (int));
 
   return addr;

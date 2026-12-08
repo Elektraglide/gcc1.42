@@ -238,7 +238,7 @@ dbxout_init (asm_file, input_file_name)
 #ifdef ASM_OUTPUT_MAIN_SOURCE_DIRECTORY
 	ASM_OUTPUT_MAIN_SOURCE_DIRECTORY (asmfile, cwd);
 #else /* no ASM_OUTPUT_MAIN_SOURCE_DIRECTORY */
-	fprintf (asmfile, "%s \"%s/\",%d,0,0,%s\n", ".stabs",
+	fprintf (asmfile, "%s \"%s/\",%d,0,0,%s\015", ".stabs",
 		 cwd, N_SO, "Ltext");
 #endif /* no ASM_OUTPUT_MAIN_SOURCE_DIRECTORY */
       }
@@ -246,7 +246,7 @@ dbxout_init (asm_file, input_file_name)
 
   /* Used to put `Ltext:' before the reference, but that loses on sun 4.  */
   fprintf (asmfile,
-	   "\t.stabs \"%s\",%d,0,0,Ltext\nLtext:\n",
+	   "\t.stabs \"%s\",%d,0,0,Ltext\015Ltext:\015",
 	   input_file_name, N_SO);
 
   next_type_number = 1;
@@ -877,7 +877,7 @@ dbxout_finish_symbol ()
     output_addr_const (asmfile, current_sym_addr);
   else
     fprintf (asmfile, "%d", current_sym_value);
-  putc ('\n', asmfile);
+  putc ('\015', asmfile);
 }
 
 /* Output definitions of all the decls in a chain.  */
@@ -1189,7 +1189,7 @@ dbxout_block (stmt, depth, args)
 	      ASM_GENERATE_INTERNAL_LABEL (buf, "LBB", blocknum);
 	      fprintf (asmfile, ".stabn %d,0,0,", N_LBRAC);
 	      assemble_name (asmfile, buf);
-	      fprintf (asmfile, "\n");
+	      fprintf (asmfile, "\015");
 	    }
 
 	  /* Output the subblocks.  */
@@ -1202,7 +1202,7 @@ dbxout_block (stmt, depth, args)
 	      ASM_GENERATE_INTERNAL_LABEL (buf, "LBE", blocknum);
 	      fprintf (asmfile, ".stabn %d,0,0,", N_RBRAC);
 	      assemble_name (asmfile, buf);
-	      fprintf (asmfile, "\n");
+	      fprintf (asmfile, "\015");
 	    }
 	}
       stmt = TREE_CHAIN (stmt);
